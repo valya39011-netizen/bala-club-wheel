@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колесо подарков BALA CLUB</title>
+<meta name="claude:search" content="Двуязычный мини-сайт детского магазина (русский и казахский, переключатель RU / ҚАЗ) в мягкой журнальной эстетике: фото рук мамы и малыша, колесо фортуны со скидками и подарками, ввод номера WhatsApp и готовое сообщение «хочу приз» магазину. Ниже бесплатный гайд для мам с топ-7 вещей для малыша на 2027 год и чек-лист в роддом. Приглушённые мальва, сливочный и розовый тона, засечный шрифт и стёжка на колесе.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: тихая журнальная эстетика по референсам: мальва, сливочный, розовое сердце на ладони.
+   Бренд BALA CLUB остаётся в логотипе (Montserrat). Заголовки Cormorant Garamond курсивом, текст Manrope.
+   Layout: одна колонка 560px, как страница журнала. Переключатель языка RU / ҚАЗ в шапке первого экрана. */
+:root{
+  --ink:#33262A;
+  --mauve:#6E5E66;
+  --blush:#EBCDD2;
+  --bone:#F7F1EB;
+  --cream:#F1E7DF;
+  --sand:#E3D5CB;
+  --err:#A33A2B;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wordmark:"Montserrat","Arial Black",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+.page{max-width:560px;margin:0 auto;background:var(--bone);overflow:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;line-height:1.04;font-variant-numeric:lining-nums}
+h1 em,h2 em{font-style:italic;font-weight:500}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.hero :focus-visible{outline-color:#FBF6F0}
+
+/* HERO */
+.hero{position:relative;min-height:660px;display:flex;flex-direction:column;justify-content:space-between;color:#FBF6F0;isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2;animation:settle 2.6s cubic-bezier(.2,.7,.2,1) both}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(40,28,32,.42) 0%,rgba(40,28,32,0) 26%,rgba(40,28,32,0) 44%,rgba(40,28,32,.88) 100%)}
+@keyframes settle{from{transform:scale(1.07)}to{transform:scale(1)}}
+.bar{display:flex;justify-content:space-between;align-items:flex-start;padding:24px 24px 0}
+.brand{font-family:var(--wordmark);font-weight:800;font-size:19px;letter-spacing:.2em}
+.brand small{display:block;font-family:var(--sans);font-weight:600;font-size:9px;letter-spacing:.28em;margin-top:4px;opacity:.9}
+.lang{display:flex;gap:2px;padding:3px;border:1px solid rgba(251,246,240,.7);border-radius:99px;backdrop-filter:blur(6px);background:rgba(251,246,240,.1)}
+.lang button{font:700 11px var(--sans);letter-spacing:.14em;color:#FBF6F0;background:transparent;border:0;border-radius:99px;padding:8px 13px;min-height:34px;cursor:pointer;transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:#FBF6F0;color:var(--ink)}
+.hero-copy{padding:0 24px 34px}
+.eyebrow{font-weight:700;font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 14px;opacity:.92}
+h1{font-size:clamp(42px,12.6vw,62px);letter-spacing:-.01em}
+.lead{margin:16px 0 0;font-size:16px;max-width:36ch;opacity:.95}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#FBF6F0;border-bottom:1px solid rgba(251,246,240,.8);padding-bottom:6px}
+.go svg{width:14px;height:14px}
+
+/* WHEEL */
+.wheel-sec{padding:64px 24px 12px;text-align:center}
+.wheel-sec .eyebrow{color:var(--mauve);opacity:1}
+h2{font-size:clamp(34px,9.8vw,46px)}
+.sub{margin:12px auto 0;color:var(--mauve);max-width:38ch;font-size:15px}
+.stage{position:relative;margin:36px auto 0;width:100%;max-width:372px;aspect-ratio:1}
+.stage canvas{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 22px 40px -22px rgba(51,38,42,.55)}
+.pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:30px;height:40px;z-index:3;filter:drop-shadow(0 2px 3px rgba(51,38,42,.35))}
+.hub{position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);display:grid;place-items:center;z-index:2;box-shadow:0 0 0 5px var(--bone),0 0 0 6px var(--ink)}
+.hub svg{width:42%;height:auto}
+
+.panel{margin:34px 0 0;text-align:left;background:var(--cream);border-radius:26px;padding:24px 22px}
+label{display:block;font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mauve);margin-bottom:6px}
+.field{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+input[type=tel]{flex:1 1 210px;min-width:0;font:500 22px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--mauve);border-radius:0;padding:10px 0}
+input[type=tel]::placeholder{color:#A99AA1}
+input[type=tel]:focus{outline:none;border-bottom-color:var(--ink);box-shadow:0 1.5px 0 var(--ink)}
+input[aria-invalid=true]{border-bottom-color:var(--err)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:#FBF6F0;border:0;border-radius:99px;padding:17px 28px;cursor:pointer;text-decoration:none;text-align:center;min-height:54px;transition:background .2s}
+.btn:hover{background:#4a373c}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.full{width:100%}
+.hint{margin:14px 0 0;font-size:13px;color:var(--mauve)}
+.error{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--err);min-height:1.2em}
+
+.result{display:none}
+.result.on{display:block;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+.result .k{font-weight:700;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mauve);margin:0}
+.result .prize{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(34px,10vw,46px);line-height:1.02;margin:10px 0 18px;font-variant-numeric:lining-nums}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14px;margin:0 0 20px;padding:16px 0;border-block:1px solid var(--sand)}
+.meta dt{color:var(--mauve)}
+.meta dd{margin:0;font-weight:700}
+.steps{margin:18px 0 0;padding-left:20px;font-size:14px;color:var(--mauve)}
+.steps li{margin:4px 0}
+
+/* ФОТО-ВСТАВКА */
+.interlude{position:relative;margin:60px 0 0;aspect-ratio:4/5;color:#FBF6F0;display:flex;align-items:flex-end;isolation:isolate}
+.interlude img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.interlude::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(35,25,22,0) 35%,rgba(35,25,22,.78) 100%)}
+.interlude blockquote{margin:0;padding:0 28px 34px}
+.interlude p{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,8.6vw,40px);line-height:1.08;margin:0;text-wrap:balance}
+.interlude cite{display:block;margin-top:14px;font:700 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;font-style:normal;opacity:.9}
+
+/* ГАЙД */
+.guide{padding:68px 24px 0}
+.guide .eyebrow{color:var(--mauve);opacity:1}
+.guide .sub{margin-left:0}
+.top7{list-style:none;margin:30px 0 0;padding:0;counter-reset:n}
+.top7 li{counter-increment:n;display:grid;grid-template-columns:58px 1fr;gap:3px 12px;padding:22px 0;border-top:1px solid var(--sand)}
+.top7 li::before{content:counter(n,decimal-leading-zero);grid-row:span 3;font-family:var(--serif);font-style:italic;font-weight:500;font-size:40px;line-height:.9;color:var(--mauve);font-variant-numeric:lining-nums}
+.top7 h3{font-size:25px;font-weight:600}
+.top7 p{margin:0;font-size:15px}
+.top7 .look{color:var(--mauve);font-size:14px}
+.top7 .look b{color:var(--ink)}
+.note{margin-top:10px;border-radius:22px;background:var(--blush);padding:20px 22px;font-size:15px}
+.note b{font-family:var(--serif);font-size:22px;font-weight:600;display:block;margin-bottom:2px}
+
+.pause{margin-top:64px;padding:0 24px;text-align:center}
+.arch{width:min(78%,320px);margin:0 auto;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--cream)}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.pause h2{margin-top:26px}
+.pause .sub{margin-top:10px}
+
+.check{padding:60px 24px 0}
+.check ul{list-style:none;margin:18px 0 0;padding:0}
+.check li{border-top:1px solid var(--sand)}
+.check label{display:flex;gap:14px;align-items:center;margin:0;padding:14px 0;font:500 16px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--ink);flex:none}
+.check input:checked + span{text-decoration:line-through;color:var(--mauve)}
+
+.cta{margin:56px 24px 0;background:var(--ink);color:#FBF6F0;border-radius:30px;padding:34px 26px}
+.cta h2{color:#FBF6F0;font-size:36px}
+.cta p{margin:12px 0 22px;color:#E3D5CB}
+.cta .btn{background:var(--blush);color:var(--ink)}
+.cta .btn:hover{background:#fff}
+footer{padding:30px 24px 40px;font-size:12px;color:var(--mauve)}
+footer p{margin:6px 0}
+@media (prefers-reduced-motion:reduce){.hero img,.result.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <img src="hands-hearts.jpg" data-t-alt="alt1" alt="" width="900" height="1600">
+  <div class="bar">
+    <div class="brand">BALA CLUB<small>БАЛАЛАР ДҮКЕНІ</small></div>
+    <div class="lang" role="group" aria-label="Язык / Тіл">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow" data-t="heroEyebrow"></p>
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <a class="go" href="#spin-here"><span data-t="go"></span> <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1v11M2.5 7.5 7 12l4.5-4.5"/></svg></a>
+  </div>
+</header>
+
+<main>
+<section class="wheel-sec" id="spin-here">
+  <p class="eyebrow" data-t="wEyebrow"></p>
+  <h2 data-t="wTitle"></h2>
+  <p class="sub" data-t="wSub"></p>
+
+  <div class="stage" id="stage">
+    <svg class="pointer" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 39 3 18C-1 9 5 1 15 1s16 8 12 17z" fill="#33262A"/><circle cx="15" cy="14" r="4.2" fill="#EBCDD2"/></svg>
+    <canvas id="wheel" role="img" data-t-aria="wAria"></canvas>
+    <div class="hub" aria-hidden="true"><svg viewBox="0 0 24 22"><path d="M12 21C4 14.5 1 11 1 7.2 1 4 3.5 1.5 6.6 1.5c2 0 3.9 1 5.4 3 1.5-2 3.4-3 5.4-3C20.5 1.5 23 4 23 7.2 23 11 20 14.5 12 21z" fill="#EBCDD2"/></svg></div>
+  </div>
+
+  <div class="panel" id="panel">
+    <form id="form" novalidate>
+      <label for="phone" data-t="phoneLabel"></label>
+      <div class="field">
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (7__) ___-__-__" aria-describedby="err">
+        <button class="btn" id="spin" type="submit" data-t="spin"></button>
+      </div>
+      <p class="error" id="err" role="alert"></p>
+      <p class="hint" data-t="hint"></p>
+    </form>
+
+    <div class="result" id="result" aria-live="polite">
+      <p class="k" data-t="kPrize"></p>
+      <p class="prize" id="prize"></p>
+      <dl class="meta">
+        <dt data-t="dCode"></dt><dd id="code"></dd>
+        <dt data-t="dNum"></dt><dd id="who"></dd>
+        <dt data-t="dUntil"></dt><dd id="until"></dd>
+      </dl>
+      <a class="btn full" id="wa" href="#" target="_blank" rel="noopener" data-t="waBtn"></a>
+      <ol class="steps">
+        <li data-t="step1"></li>
+        <li data-t="step2"></li>
+        <li data-t="step3"></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<figure class="interlude">
+  <img src="hands-holding.jpg" data-t-alt="alt2" alt="" loading="lazy" width="820" height="1230">
+  <blockquote>
+    <p data-t="quote"></p>
+    <cite data-t="cite"></cite>
+  </blockquote>
+</figure>
+
+<section class="guide" id="guide">
+  <p class="eyebrow" data-t="gEyebrow"></p>
+  <h2 data-t="gTitle"></h2>
+  <p class="sub" data-t="gSub"></p>
+  <ol class="top7" id="top7"></ol>
+  <div class="note"><b data-t="noteB"></b><span data-t="noteT"></span></div>
+</section>
+
+<section class="pause">
+  <div class="arch"><img src="mask-day.jpg" data-t-alt="alt3" alt="" loading="lazy" width="820" height="1230"></div>
+  <h2 data-t="pauseT"></h2>
+  <p class="sub" data-t="pauseS"></p>
+</section>
+
+<section class="check">
+  <h2 data-t="chkT"></h2>
+  <ul id="chk"></ul>
+</section>
+
+<section class="cta">
+  <h2 data-t="ctaT"></h2>
+  <p data-t="ctaP"></p>
+  <a class="btn" id="wa2" href="#" target="_blank" rel="noopener" data-t="ctaBtn"></a>
+</section>
+</main>
+
+<footer>
+  <p data-t="foot1"></p>
+  <p>BALA CLUB · WhatsApp <span id="waText"></span></p>
+</footer>
+</div>
+
+<script>
+/* ===== Настройки магазина: меняй только этот блок ===== */
+const SHOP_PHONE = "77087568817";   // WhatsApp магазина, без плюса
+const VALID_HOURS = 48;             // сколько часов действует приз
+/* label: подпись на колесе (до 2 строк); full: текст приза; w: вес шанса (сумма любая) */
+const PRIZES = [
+  {label:{ru:["−5%"],                  kk:["−5%"]},                    full:{ru:"Скидка 5% на заказ",                     kk:"Тапсырысқа 5% жеңілдік"},              w:24, bg:"#EBCDD2", fg:"#33262A"},
+  {label:{ru:["Доставка","бесплатно"], kk:["Жеткізу","тегін"]},        full:{ru:"Бесплатная доставка",                   kk:"Тегін жеткізу"},                       w:14, bg:"#F7F1EB", fg:"#33262A"},
+  {label:{ru:["−500 ₸"],               kk:["−500 ₸"]},                 full:{ru:"Скидка 500 ₸ на заказ",                 kk:"Тапсырысқа 500 ₸ жеңілдік"},           w:22, bg:"#CDBFC6", fg:"#33262A"},
+  {label:{ru:["Слюнявчик","в подарок"],kk:["Сілекейлік","сыйлыққа"]},  full:{ru:"Слюнявчик в подарок к заказу",          kk:"Тапсырысқа сілекейлік сыйлыққа"},      w:8,  bg:"#E8D6C3", fg:"#33262A"},
+  {label:{ru:["−10%"],                 kk:["−10%"]},                   full:{ru:"Скидка 10% на заказ",                   kk:"Тапсырысқа 10% жеңілдік"},             w:12, bg:"#EBCDD2", fg:"#33262A"},
+  {label:{ru:["Пелёнка","в подарок"],  kk:["Жөргек","сыйлыққа"]},      full:{ru:"Муслиновая пелёнка в подарок к заказу", kk:"Тапсырысқа муслин жөргек сыйлыққа"},   w:8,  bg:"#CDBFC6", fg:"#33262A"},
+  {label:{ru:["−7%"],                  kk:["−7%"]},                    full:{ru:"Скидка 7% на заказ",                    kk:"Тапсырысқа 7% жеңілдік"},              w:8,  bg:"#F7F1EB", fg:"#33262A"},
+  {label:{ru:["−15%"],                 kk:["−15%"]},                   full:{ru:"Скидка 15% на заказ",                   kk:"Тапсырысқа 15% жеңілдік"},             w:4,  bg:"#33262A", fg:"#F7F1EB"}
+];
+/* ======================================================= */
+
+/* ===== Тексты страницы: ru и kk ===== */
+const T = {
+ru:{
+  alt1:"Ладонь мамы и ладошка малыша с розовыми сердечками",
+  alt2:"Детская ручка в ладони мамы, рукав из белого льна",
+  alt3:"Мама и дочка в белых халатах с тканевыми масками и огурцом",
+  heroEyebrow:"Для мам и малышей",
+  h1:"Маленький <em>сюрприз</em> для вас двоих",
+  lead:"Крутани колесо, и мы закрепим за тобой скидку или подарок к заказу.",
+  go:"Крутить колесо",
+  wEyebrow:"Колесо подарков",
+  wTitle:"Что выпадет <em>тебе?</em>",
+  wSub:"Введи номер WhatsApp, крути и нажми кнопку. Приз придёт к нам в чат вместе с кодом.",
+  wAria:"Колесо с призами: скидки 5%, 7%, 10%, 15%, 500 тенге, бесплатная доставка, слюнявчик и муслиновая пелёнка в подарок",
+  phoneLabel:"Твой номер WhatsApp",
+  spin:"Крутить",
+  err:"Введи номер полностью: +7 и ещё 10 цифр.",
+  hint:"Один оборот на номер.",
+  kPrize:"Тебе выпало", dCode:"Код", dNum:"Номер", dUntil:"Действует до",
+  waBtn:"Забрать приз в WhatsApp",
+  step1:"Нажми кнопку, откроется WhatsApp с готовым сообщением.",
+  step2:"Отправь его, мы ответим и подтвердим приз.",
+  step3:"Выбери товар, приз применим к заказу.",
+  quote:"Самое важное в первые месяцы помещается в одну ладонь.",
+  cite:"Выбираем мягкое и дышащее",
+  gEyebrow:"Бесплатный гайд для мам",
+  gTitle:"Семь вещей для малыша в <em>2027</em>",
+  gSub:"Короткий список без лишнего. Что берут чаще всего, зачем это нужно и на что смотреть при выборе.",
+  look:"Смотри:",
+  noteB:"Как выбрать размер",
+  noteT:"Ориентируйся на рост малыша, а не на возраст. Если рост между двумя размерами, бери больший: он прослужит дольше.",
+  pauseT:"Пауза для <em>мамы</em>",
+  pauseS:"Пока малыш спит, выдели пятнадцать минут для себя: маска, чай, тишина. Заботиться о малыше проще, когда есть силы.",
+  chkT:"В роддом: что взять <em>для малыша</em>",
+  ctaT:"Не знаешь, что <em>выбрать?</em>",
+  ctaP:"Напиши рост малыша и сезон. Подберём размер и расскажем, что есть в наличии.",
+  ctaBtn:"Написать в WhatsApp",
+  foot1:"Условия: приз действует 48 часов, один раз на номер, не суммируется с другими акциями. Размер скидки считается от суммы товаров, без доставки.",
+  wa1:"Привет! Хочу приз 🎁\nМне выпало: {p}\nКод: {c}\nМой номер: {n}",
+  wa2:"Здравствуйте! Подскажите, пожалуйста, с выбором для малыша. Рост: ___, сезон: ___",
+  locale:"ru-RU"
+},
+kk:{
+  alt1:"Ананың алақаны мен нәрестенің алақаны, үстінде қызғылт жүрекшелер",
+  alt2:"Ананың алақанындағы нәрестенің қолшасы, ақ зығыр жең",
+  alt3:"Ақ халатты ана мен қыз, бетінде мата маска және қияр",
+  heroEyebrow:"Аналар мен балақайлар үшін",
+  h1:"Екеуіңізге арналған кішкентай <em>тосын сый</em>",
+  lead:"Дөңгелекті айналдыр, біз саған тапсырысқа жеңілдік не сыйлық бекітіп береміз.",
+  go:"Дөңгелекті айналдыру",
+  wEyebrow:"Сыйлық дөңгелегі",
+  wTitle:"Саған <em>не түседі?</em>",
+  wSub:"WhatsApp нөміріңді енгіз, айналдыр да батырманы бас. Сыйлық кодымен бірге біздің чатқа келеді.",
+  wAria:"Сыйлықтары бар дөңгелек: 5%, 7%, 10%, 15% жеңілдік, 500 теңге, тегін жеткізу, сілекейлік және муслин жөргек сыйлыққа",
+  phoneLabel:"Сенің WhatsApp нөмірің",
+  spin:"Айналдыру",
+  err:"Нөмірді толық енгіз: +7 және тағы 10 сан.",
+  hint:"Бір нөмірге бір айналым.",
+  kPrize:"Саған түсті", dCode:"Код", dNum:"Нөмір", dUntil:"Жарамдылығы",
+  waBtn:"Сыйлықты WhatsApp-та алу",
+  step1:"Батырманы бас, WhatsApp дайын хабарламамен ашылады.",
+  step2:"Оны жібер, біз жауап беріп, сыйлықты растаймыз.",
+  step3:"Тауарды таңда, сыйлықты тапсырысқа қолданамыз.",
+  quote:"Алғашқы айлардағы ең маңыздысы бір алақанға сыяды.",
+  cite:"Жұмсақ әрі тыныс алатын заттарды таңдаймыз",
+  gEyebrow:"Аналарға тегін нұсқаулық",
+  gTitle:"<em>2027</em> жылы нәресте үшін жеті зат",
+  gSub:"Артық сөзсіз қысқа тізім. Не жиі алынады, не үшін керек және таңдағанда неге назар аудару керек.",
+  look:"Назар аудар:",
+  noteB:"Өлшемді қалай таңдау керек",
+  noteT:"Жасына емес, баланың бойына қара. Бой екі өлшемнің арасында болса, үлкенін ал: ол ұзағырақ қызмет етеді.",
+  pauseT:"Анаға <em>үзіліс</em>",
+  pauseS:"Бала ұйықтап жатқанда өзіңе он бес минут бөл: маска, шай, тыныштық. Балаға қамқор болу күшің болғанда оңайырақ.",
+  chkT:"Босандыру үйіне: <em>нәресте үшін</em> не алу керек",
+  ctaT:"Не <em>таңдарыңды</em> білмейсің бе?",
+  ctaP:"Баланың бойы мен маусымды жаз. Өлшемді таңдап, қолда бар заттарды айтып береміз.",
+  ctaBtn:"WhatsApp-қа жазу",
+  foot1:"Шарттар: сыйлық 48 сағат жарамды, бір нөмірге бір рет, басқа акциялармен қосылмайды. Жеңілдік тауар сомасынан есептеледі, жеткізусіз.",
+  wa1:"Сәлем! Сыйлықты алғым келеді 🎁\nМаған түсті: {p}\nКод: {c}\nНөмірім: {n}",
+  wa2:"Сәлеметсіз бе! Бала үшін таңдауға көмектесіңіздер. Бойы: ___, маусым: ___",
+  locale:"kk-KZ"
+}};
+
+const GUIDE = [
+ {t:{ru:"Штанишки с высоким поясом", kk:"Белдігі биік шалбаршалар"},
+  p:{ru:"Пояс закрывает животик и не давит. Вырез сзади помогает быстро сменить подгузник.", kk:"Белдік қарынды жауып тұрады, қысып тұрмайды. Артындағы тесік памперсті тез ауыстыруға көмектеседі."},
+  l:{ru:"мягкая широкая резинка, плоские швы, хлопок без примесей.", kk:"жұмсақ кең резеңке, жалпақ тігістер, қоспасыз мақта."}},
+ {t:{ru:"Комплект-кимоно: распашонка и штанишки", kk:"Кимоно жиынтығы: жейдеше және шалбарша"},
+  p:{ru:"Запах вместо горловины. Одеть новорождённого можно, не протаскивая кофточку через голову.", kk:"Жағасының орнына оралма. Жаңа туған нәрестені киімді басынан өткізбей киіндіруге болады."},
+  l:{ru:"завязки или кнопки спереди, швы наружу, размер на рост 56 и выше.", kk:"алдында байлағыш немесе түймелер, тігістері сыртқа қараған, бойы 56 және одан жоғарыға арналған өлшем."}},
+ {t:{ru:"Шапочка с ушками", kk:"Құлақшалы қалпақ"},
+  p:{ru:"Нужна с первых дней и на прогулку. Мягкая и тонкая, подходит под капюшон.", kk:"Алғашқы күндерден бастап және серуенге керек. Жұмсақ әрі жұқа, капюшонның астына сай келеді."},
+  l:{ru:"размер по обхвату головы, ткань тянется и не режет лоб.", kk:"өлшемі бас айналымына қарай, мата созылады және маңдайды қыспайды."}},
+ {t:{ru:"Флисовый костюм", kk:"Флис костюм"},
+  p:{ru:"Тёплый слой на прохладные дни дома и на улице. Кофта и штанишки надеваются отдельно.", kk:"Салқын күндерге үйде де, далада да жылы қабат. Кофта мен шалбаршаны бөлек киюге болады."},
+  l:{ru:"двусторонний флис без жёстких ворсинок, застёжка не давит на шею.", kk:"қатты түксіз екі жақты флис, түймесі мойынға қысым түсірмейді."}},
+ {t:{ru:"Сумка-органайзер", kk:"Сумка-ұйымдастырғыш"},
+  p:{ru:"Подгузники, салфетки и сменка в одном месте. Крепится на коляску или идёт через плечо.", kk:"Памперстер, майлықтар және ауыстыратын киім бір жерде. Арбаға бекітіледі немесе иыққа асып жүруге болады."},
+  l:{ru:"стёганая ткань легко протирается, есть карманы и надёжные карабины.", kk:"қапталған матаны оңай сүртуге болады, қалталары және сенімді ілгектері бар."}},
+ {t:{ru:"Муслиновые пелёнки", kk:"Муслин жөргектер"},
+  p:{ru:"Накрыть, подстелить, укутать. После стирок становятся только мягче.", kk:"Жабуға, төсеуге, орауға болады. Жуған сайын жұмсара түседі."},
+  l:{ru:"размер от 100×100 см, плотность не слишком редкая.", kk:"өлшемі 100×100 см-ден, тығыздығы тым сирек емес."}},
+ {t:{ru:"Слюнявчики", kk:"Сілекейліктер"},
+  p:{ru:"Спасают одежду, когда малыш начинает активно пускать слюни.", kk:"Бала сілекейін көп ағыза бастағанда киімді құтқарады."},
+  l:{ru:"мягкая застёжка сзади и ткань, которая быстро сохнет.", kk:"артында жұмсақ түйме және тез кебетін мата."}}
+];
+const CHECK = [
+ {ru:"2–3 комплекта кимоно или боди", kk:"2–3 кимоно жиынтығы немесе боди"},
+ {ru:"2–3 пары штанишек", kk:"2–3 шалбарша"},
+ {ru:"2 шапочки", kk:"2 қалпақ"},
+ {ru:"Носочки или царапки", kk:"Шұлық немесе тырнақтан қорғайтын қолғап"},
+ {ru:"3–4 муслиновые пелёнки", kk:"3–4 муслин жөргек"},
+ {ru:"Подгузники для новорождённых", kk:"Жаңа туған нәрестеге арналған памперс"},
+ {ru:"Влажные салфетки без запаха", kk:"Иіссіз дымқыл майлықтар"},
+ {ru:"Тёплый комплект на выписку", kk:"Шығуға арналған жылы жиынтық"},
+ {ru:"Конверт или одеяло", kk:"Конверт немесе көрпе"},
+ {ru:"Зарядка и документы в отдельной сумке", kk:"Зарядтағыш пен құжаттар бөлек сөмкеде"}
+];
+
+const $ = id => document.getElementById(id);
+const canvas = $("wheel"), ctx = canvas.getContext("2d");
+const N = PRIZES.length, SEG = 360 / N;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let rot = 0, spinning = false, lang = "ru", result = null;
+const mem = {};
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k] || null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
+};
+const waLink = text => "https://wa.me/" + SHOP_PHONE + "?text=" + encodeURIComponent(text);
+$("waText").textContent = "+" + SHOP_PHONE.replace(/^(\d)(\d{3})(\d{3})(\d{2})(\d{2})$/, "$1 $2 $3 $4 $5");
+
+/* список гайда и чек-лист создаются один раз, потом меняются только тексты */
+const top7 = $("top7");
+GUIDE.forEach((g,i)=>{
+  const li = document.createElement("li");
+  li.innerHTML = '<h3></h3><p></p><p class="look"><b></b> <span></span></p>';
+  top7.appendChild(li);
+});
+const chk = $("chk");
+CHECK.forEach((c,i)=>{
+  const li = document.createElement("li");
+  const lab = document.createElement("label"); lab.htmlFor = "c"+(i+1);
+  const inp = document.createElement("input"); inp.type = "checkbox"; inp.id = "c"+(i+1);
+  const sp = document.createElement("span");
+  lab.append(inp, sp); li.appendChild(lab); chk.appendChild(li);
+});
+
+function fmtDate(ts){
+  return new Date(ts).toLocaleString(T[lang].locale,{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+}
+function renderResult(){
+  if(!result) return;
+  const p = PRIZES[result.k].full[lang];
+  $("prize").textContent = p;
+  $("code").textContent = result.code;
+  $("who").textContent = result.phone;
+  $("until").textContent = fmtDate(result.expires);
+  $("wa").href = waLink(T[lang].wa1.replace("{p}",p).replace("{c}",result.code).replace("{n}",result.phone));
+}
+function applyLang(l){
+  lang = l; const d = T[l];
+  document.documentElement.lang = l === "kk" ? "kk" : "ru";
+  document.querySelectorAll("[data-t]").forEach(el=>{ el.innerHTML = d[el.dataset.t]; });
+  document.querySelectorAll("[data-t-alt]").forEach(el=>{ el.alt = d[el.dataset.tAlt]; });
+  document.querySelectorAll("[data-t-aria]").forEach(el=>{ el.setAttribute("aria-label", d[el.dataset.tAria]); });
+  document.querySelectorAll(".lang button").forEach(b=> b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  top7.querySelectorAll("li").forEach((li,i)=>{
+    const g = GUIDE[i];
+    li.querySelector("h3").textContent = g.t[l];
+    li.querySelectorAll("p")[0].textContent = g.p[l];
+    li.querySelector(".look b").textContent = d.look;
+    li.querySelector(".look span").textContent = g.l[l];
+  });
+  chk.querySelectorAll("li span").forEach((s,i)=>{ s.textContent = CHECK[i][l]; });
+  $("wa2").href = waLink(d.wa2);
+  if($("err").textContent) $("err").textContent = d.err;
+  renderResult();
+  draw();
+  store.set("bala_lang", l);
+}
+document.querySelectorAll(".lang button").forEach(b=> b.addEventListener("click", ()=> applyLang(b.dataset.lang)));
+
+function draw(){
+  const size = canvas.parentElement.clientWidth;
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  canvas.width = canvas.height = Math.round(size * dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,size,size);
+  const c = size/2, R = c - 9, k = size/372;
+  ctx.beginPath(); ctx.arc(c,c,c-0.5,0,Math.PI*2); ctx.fillStyle="#33262A"; ctx.fill();
+  PRIZES.forEach((p,i)=>{
+    const a0 = (i*SEG - SEG/2 - 90) * Math.PI/180, a1 = a0 + SEG*Math.PI/180;
+    ctx.beginPath(); ctx.moveTo(c,c); ctx.arc(c,c,R,a0,a1); ctx.closePath();
+    ctx.fillStyle = p.bg; ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.moveTo(c,c); ctx.lineTo(c+R*Math.cos(a0), c+R*Math.sin(a0));
+    ctx.setLineDash([3.5*k,4*k]); ctx.lineWidth=1.2*k; ctx.strokeStyle="rgba(51,38,42,.5)"; ctx.stroke(); ctx.restore();
+  });
+  /* стёжка по краю колеса */
+  ctx.beginPath(); ctx.arc(c,c,R-6*k,0,Math.PI*2);
+  ctx.setLineDash([3*k,4*k]); ctx.lineWidth=1*k; ctx.strokeStyle="rgba(51,38,42,.35)"; ctx.stroke(); ctx.setLineDash([]);
+  PRIZES.forEach((p,i)=>{
+    const a = (i*SEG - 90) * Math.PI/180, lab = p.label[lang];
+    ctx.save(); ctx.translate(c,c); ctx.rotate(a);
+    ctx.fillStyle = p.fg; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    const x = R - 20*k;
+    if(lab.length === 1){
+      ctx.font = `700 ${23*k}px Montserrat, Arial, sans-serif`;
+      ctx.fillText(lab[0], x, 0);
+    }else{
+      ctx.font = `italic 600 ${22*k}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText(lab[0], x, -8*k);
+      ctx.font = `700 ${9.5*k}px Manrope, Arial, sans-serif`;
+      ctx.fillText(lab[1].toUpperCase().split("").join("\u200A"), x, 10*k);
+    }
+    ctx.restore();
+  });
+}
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+let rt; addEventListener("resize", ()=>{ clearTimeout(rt); rt = setTimeout(draw, 120); });
+canvas.style.transform = "rotate(0deg)";
+
+/* телефон */
+const phone = $("phone");
+function digits(v){
+  let d = v.replace(/\D/g,"");
+  const prefixed = /^\s*\+7/.test(v);
+  if(prefixed || d.length>10 || (d.length===1 && (d==="7" || d==="8"))){
+    if(d[0]==="7" || d[0]==="8") d = d.slice(1);
+  }
+  return d.slice(0,10);
+}
+function fmt(d){
+  if(!d) return "";
+  let s = "+7 (" + d.slice(0,3);
+  if(d.length>=3) s += ")";
+  if(d.length>3) s += " " + d.slice(3,6);
+  if(d.length>6) s += "-" + d.slice(6,8);
+  if(d.length>8) s += "-" + d.slice(8,10);
+  return s;
+}
+phone.addEventListener("input", ()=>{
+  phone.value = fmt(digits(phone.value));
+  phone.removeAttribute("aria-invalid"); $("err").textContent = "";
+});
+
+function pickIndex(){
+  const total = PRIZES.reduce((s,p)=>s+p.w,0);
+  let r = Math.random()*total;
+  for(let i=0;i<N;i++){ r -= PRIZES[i].w; if(r<0) return i; }
+  return 0;
+}
+/* Код = BALA-[приз][день]-[проверка]. Проверка считается от номера клиента, приза, дня и SALT.
+   Страница проверки считает то же самое. Если поменяешь SALT, поменяй и там. */
+const SALT = "bala-wheel-2027-k7";
+const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function sig(str){
+  let h = 0x811c9dc5;
+  for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
+  let s = ""; for(let i=0;i<4;i++){ s += ABC[h & 31]; h >>>= 5; }
+  return s;
+}
+function makeCode(d10, k){
+  const day = Math.max(0, Math.floor((Date.now() - Date.UTC(2026,11,1)) / 864e5));
+  const body = ABC[k] + ABC[(day >> 5) & 31] + ABC[day & 31];
+  return "BALA-" + body + "-" + sig(d10 + "|" + body + "|" + SALT);
+}
+function showResult(scroll){
+  renderResult();
+  $("form").style.display = "none";
+  $("result").classList.add("on");
+  if(scroll) $("panel").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
+}
+
+$("form").addEventListener("submit", e=>{
+  e.preventDefault();
+  if(spinning) return;
+  const d = digits(phone.value);
+  if(d.length !== 10){
+    phone.setAttribute("aria-invalid","true");
+    $("err").textContent = T[lang].err;
+    phone.focus(); return;
+  }
+  spinning = true; $("spin").disabled = true; phone.disabled = true;
+  const k = pickIndex();
+  const jitter = (Math.random()*2-1) * SEG * 0.32;
+  const cur = ((rot % 360) + 360) % 360;
+  const need = ((360 - k*SEG - jitter - cur) % 360 + 360) % 360;
+  const turns = reduce ? 1 : 6;
+  const dur = reduce ? 700 : 5600;
+  rot += turns*360 + need;
+  canvas.style.transition = `transform ${dur}ms cubic-bezier(.1,.62,.12,1)`;
+  canvas.style.transform = `rotate(${rot}deg)`;
+  result = {k:k, code:makeCode(d, k), phone:fmt(d), expires:Date.now()+VALID_HOURS*3600*1000};
+  store.set("bala_prize2", JSON.stringify(result));
+  setTimeout(()=>{ spinning = false; showResult(true); }, dur + 150);
+});
+
+/* язык: сохранённый, иначе по языку браузера */
+let startLang = store.get("bala_lang");
+if(startLang !== "ru" && startLang !== "kk"){
+  startLang = /^kk/i.test(navigator.language || "") ? "kk" : "ru";
+}
+/* повторный визит: показываем уже выпавший приз */
+(function restore(){
+  const raw = store.get("bala_prize2");
+  if(!raw) return;
+  try{
+    const res = JSON.parse(raw);
+    if(res && typeof res.k === "number" && PRIZES[res.k] && res.expires > Date.now()){
+      result = res;
+      rot = 360*2 + (360 - res.k*SEG); canvas.style.transform = `rotate(${rot}deg)`;
+    }
+  }catch(e){}
+})();
+applyLang(startLang);
+if(result) showResult(false);
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
